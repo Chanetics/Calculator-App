@@ -1,0 +1,319 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>The Number Spell</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=22">
+  </head>
+  <body>
+    <main class="case">
+
+      <!-- SLIDE 0: PASSCODE -->
+      <div class="slide" id="slide-lock">
+        <header class="title">
+          <h1>The Secret Door</h1>
+          <p class="subtitle">Our First Meeting</p>
+        </header>
+        <section class="calculator lock" aria-label="Passcode">
+          <div class="pass-dots" id="pass-dots" aria-hidden="true"></div>
+          <p class="message" id="pass-msg" role="status" aria-live="polite">Enter the date (MMDDYY) to open the door.</p>
+          <div class="pad" id="pad">
+            <button class="key" type="button" data-k="1">1</button>
+            <button class="key" type="button" data-k="2">2</button>
+            <button class="key" type="button" data-k="3">3</button>
+            <button class="key" type="button" data-k="4">4</button>
+            <button class="key" type="button" data-k="5">5</button>
+            <button class="key" type="button" data-k="6">6</button>
+            <button class="key" type="button" data-k="7">7</button>
+            <button class="key" type="button" data-k="8">8</button>
+            <button class="key" type="button" data-k="9">9</button>
+            <button class="key key-clear" type="button" data-k="del">DEL</button>
+            <button class="key" type="button" data-k="0">0</button>
+            <button class="key key-op" type="button" data-k="ok">OK</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- SLIDE 0.5: 3D LOADING 1-100% -->
+      <div class="slide" id="slide-load" hidden>
+        <div class="load3d">
+          <div class="scene" aria-hidden="true">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="cube">
+              <div class="face f1">♥</div><div class="face f2">✉</div>
+              <div class="face f3">♥</div><div class="face f4">✉</div>
+              <div class="face f5">★</div><div class="face f6">★</div>
+            </div>
+          </div>
+          <div class="load-pct" id="load-pct" aria-live="off">1%</div>
+          <div class="load-bar"><i id="load-fill"></i></div>
+          <p class="load-text" id="load-text">Opening the door…</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 1: NUMBER SPELL
+          the given numbers come in from the LEFT, the calculator comes in from the RIGHT (see style.css).
+          When all 8 numbers are computed the owl comes with an envelope: GUESS THE WORD (CALENDAR) -->
+      <div class="slide" id="slide-calc" hidden>
+
+      <header class="title">
+        <h1>The Number Spell</h1>
+        <p class="subtitle">Compute all 8 numbers to call the owl</p>
+      </header>
+
+      <!-- REMINDER: the 8 numbers the user needs to compute (numbers only) -->
+      <section class="reminder" aria-labelledby="reminder-title">
+        <h2 id="reminder-title">Reminder: compute these 8 numbers</h2>
+        <p class="reminder-text">
+          Make each number using only the operation shown above it.
+          Every number you reach gets a check.
+        </p>
+
+        <div id="targets" class="groups"></div>
+
+        <p class="progress" id="progress">0 of 8 numbers computed</p>
+      </section>
+
+      <!-- CALCULATOR -->
+      <section class="calculator" aria-label="Calculator">
+        <div class="screen">
+          <div class="expression" id="expression" aria-hidden="true">&nbsp;</div>
+          <output class="result" id="result" aria-live="polite">0</output>
+        </div>
+
+        <p class="message" id="message" role="status" aria-live="polite">
+          Pick a number from the reminder and cast your first calculation.
+        </p>
+
+        <div class="keys" id="keys">
+          <button class="key key-clear" data-action="clear">AC</button>
+          <button class="key key-clear" data-action="delete" aria-label="Delete last digit">DEL</button>
+          <button class="key key-op" data-action="operator" data-value="÷" aria-label="Divide">÷</button>
+          <button class="key key-op" data-action="operator" data-value="×" aria-label="Multiply">×</button>
+
+          <button class="key" data-action="digit" data-value="7">7</button>
+          <button class="key" data-action="digit" data-value="8">8</button>
+          <button class="key" data-action="digit" data-value="9">9</button>
+          <button class="key key-op" data-action="operator" data-value="−" aria-label="Subtract">−</button>
+
+          <button class="key" data-action="digit" data-value="4">4</button>
+          <button class="key" data-action="digit" data-value="5">5</button>
+          <button class="key" data-action="digit" data-value="6">6</button>
+          <button class="key key-op" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+          <button class="key" data-action="digit" data-value="1">1</button>
+          <button class="key" data-action="digit" data-value="2">2</button>
+          <button class="key" data-action="digit" data-value="3">3</button>
+          <button class="key key-equals" data-action="equals" aria-label="Equals">=</button>
+
+          <button class="key key-zero" data-action="digit" data-value="0">0</button>
+          <button class="key" data-action="dot" aria-label="Decimal point">.</button>
+        </div>
+      </section>
+
+      <button class="reset" id="reset" type="button">Start the spell again</button>
+
+      </div>
+
+      <!-- SLIDE: OWL (the owl, the arrow and the envelope are built by script.js; this only holds the owl picture they copy) -->
+      <div class="slide" id="slide-bird" hidden>
+        <div id="bird-stage">
+          <div class="owl" aria-hidden="true">
+            <svg class="owl-svg" viewBox="0 0 300 220">
+              <defs>
+                <radialGradient id="gBody" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#c79a66"/><stop offset=".6" stop-color="#8a5f37"/><stop offset="1" stop-color="#46290f"/></radialGradient>
+                <radialGradient id="gBelly" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#fbf0d6"/><stop offset="1" stop-color="#c9a574"/></radialGradient>
+                <radialGradient id="gEye" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#f2a900"/><stop offset="1" stop-color="#b36200"/></radialGradient>
+                <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77a4a"/><stop offset="1" stop-color="#3b220d"/></linearGradient>
+                <g id="wingShape">
+                  <path d="M122 96 C86 62 34 64 6 118 C26 108 40 112 50 124 C58 110 74 112 84 128 C92 114 106 118 114 134 C120 122 124 112 122 96Z" fill="url(#gWing)" stroke="#2c1708" stroke-width="1.5"/>
+                  <path d="M118 100 C84 84 46 90 26 116 M112 108 C84 98 58 106 46 122 M108 118 C90 112 76 118 68 128" fill="none" stroke="#e4c99a" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </defs>
+              <g class="wing wl"><use href="#wingShape"/></g>
+              <g class="wing wr"><use href="#wingShape" transform="translate(300 0) scale(-1 1)"/></g>
+              <path d="M132 188 l-8 14 M132 188 v16 M132 188 l8 14 M168 188 l-8 14 M168 188 v16 M168 188 l8 14" stroke="#e8962a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="150" cy="128" rx="46" ry="62" fill="url(#gBody)"/>
+              <ellipse cx="150" cy="140" rx="30" ry="46" fill="url(#gBelly)"/>
+              <path d="M132 120q6 6 12 0M148 120q6 6 12 0M124 136q6 6 12 0M140 136q6 6 12 0M156 136q6 6 12 0M132 152q6 6 12 0M148 152q6 6 12 0M140 168q6 6 12 0" stroke="#9a7442" fill="none" stroke-width="2" stroke-linecap="round"/>
+              <path d="M118 52L110 20L142 40ZM182 52L190 20L158 40Z" fill="url(#gBody)"/>
+              <circle cx="150" cy="74" r="42" fill="url(#gBody)"/>
+              <circle cx="132" cy="76" r="23" fill="#f3e2bf"/><circle cx="168" cy="76" r="23" fill="#f3e2bf"/>
+              <circle cx="132" cy="76" r="15" fill="url(#gEye)" stroke="#5a3a1e" stroke-width="2"/><circle cx="168" cy="76" r="15" fill="url(#gEye)" stroke="#5a3a1e" stroke-width="2"/>
+              <circle cx="132" cy="77" r="7.5" fill="#111"/><circle cx="168" cy="77" r="7.5" fill="#111"/>
+              <circle cx="128" cy="72" r="3" fill="#fff"/><circle cx="164" cy="72" r="3" fill="#fff"/>
+              <path d="M150 84L142 100Q150 108 158 100Z" fill="#e8962a" stroke="#8a5210" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE: CALENDAR + LABELING -->
+      <div class="slide" id="slide-memories" hidden>
+
+      <!-- SLIDE: CALENDAR (full screen) -->
+      <section id="view-cal">
+        <header class="title">
+          <h1>Our Calendar 2026</h1>
+          <p class="subtitle">Open our memories one by one, in order</p>
+        </header>
+        <div class="cal">
+          <div class="cal-head">
+            <button class="nav" id="prev" aria-label="Previous month">‹</button>
+            <h2 id="month-name"></h2>
+            <button class="nav" id="next" aria-label="Next month">›</button>
+          </div>
+          <div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="grid" id="grid"></div>
+          <p class="note" id="note"></p>
+        </div>
+        <button class="cal-continue" id="cal-continue" type="button" hidden>Continue ▶</button>
+      </section>
+
+      <!-- SLIDE: LABELING (Label Studio style) -->
+      <section id="view-label" hidden>
+        <div class="ls">
+          <div class="ls-top">
+            <b>Label Studio</b><span>/ Traffic Signs / Task #1</span>
+            <button class="ls-submit" id="submit">Submit</button>
+          </div>
+          <div class="ls-body">
+            <div class="ls-canvas">
+              <svg id="cv" viewBox="0 0 800 450" aria-label="Image to label"></svg>
+            </div>
+            <aside class="ls-side">
+              <h3>Labels</h3>
+              <div id="chips"></div>
+              <h3>Regions <button id="undo" class="ls-link">Undo</button></h3>
+              <ul id="regions"></ul>
+              <p class="ls-help" id="ls-msg">Pick a label (or press 1, 2, 3), then drag a box around each sign.</p>
+              <button class="ls-continue" id="ls-continue" hidden>Continue to the calendar</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+      <!-- SLIDE: SLEEPCALL PHOTOS -->
+      <div class="slide" id="slide-sleep" hidden>
+        <header class="title">
+          <h1>Our Sleepcall</h1>
+          <p class="subtitle" id="sc-count" aria-live="polite"></p>
+        </header>
+        <div class="pol-wrap">
+          <figure class="polaroid" id="sc-polaroid">
+            <div class="pol-photo" id="sc-photo"></div>
+            <figcaption>Our sleepcall</figcaption>
+          </figure>
+          <div class="pol-nav">
+            <button type="button" id="sc-prev" aria-label="Previous photo">‹</button>
+            <button type="button" id="sc-next" aria-label="Next photo">›</button>
+          </div>
+          <button class="pill sc-go" id="sc-continue" type="button">Next slide</button>
+        </div>
+      </div>
+
+      <!-- SLIDE: TOWER OF HANOI -->
+      <div class="slide" id="slide-hanoi" hidden>
+        <section class="hanoi" aria-labelledby="hanoi-title">
+          <h2 id="hanoi-title">TOWER OF HANOI</h2>
+          <p class="hanoi-help">Move all 5 disks from A to C. Tap a tower to lift its top disk, then tap where to put it. A bigger disk can never go on a smaller one.</p>
+          <div class="hanoi-board" id="hanoi-board">
+            <button class="peg" type="button" data-peg="0"><span class="stack"></span><b>A</b></button>
+            <button class="peg" type="button" data-peg="1"><span class="stack"></span><b>B</b></button>
+            <button class="peg" type="button" data-peg="2"><span class="stack"></span><b>C</b></button>
+          </div>
+          <p class="hanoi-moves">MOVES <strong id="hanoi-count">0</strong> / 31</p>
+          <p class="hanoi-msg" id="hanoi-msg" role="status" aria-live="polite"></p>
+          <button class="pill" id="hanoi-reset" type="button">Restart puzzle</button>
+        </section>
+      </div>
+
+      <!-- The FINAL SLIDE (tree of hearts + letters) is built by script.js -->
+
+    </main>
+
+
+    <!-- ENVELOPE + MEMORY (note on the left, picture on the right) -->
+    <div class="modal" id="modal" hidden>
+      <div class="sheet memory">
+        <button class="close" id="close" aria-label="Close">×</button>
+        <div class="env" id="env"><i class="flap"></i><i class="front"></i><span>Opening…</span></div>
+
+        <div class="letter" id="letter">
+          <div class="mem-grid">
+            <article class="note-card">
+              <h3 id="l-title"></h3>
+              <p class="note-date" id="l-date"></p>
+              <p class="note-text" id="l-text"></p>
+            </article>
+
+            <div class="pol-wrap">
+              <figure class="polaroid" id="polaroid">
+                <div class="pol-photo" id="pol-photo"></div>
+                <figcaption id="pol-cap"></figcaption>
+              </figure>
+              <div class="pol-nav" id="pol-nav" hidden>
+                <button type="button" id="pol-prev" aria-label="Previous photo">‹</button>
+                <span class="pol-dots" id="pol-dots" aria-hidden="true"></span>
+                <button type="button" id="pol-next" aria-label="Next photo">›</button>
+              </div>
+            </div>
+          </div>
+          <button class="pill" id="l-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEB 14: REMINDER BEFORE THE LABEL TASK (raining haha emojis) -->
+    <div class="modal" id="remind-modal" hidden>
+      <div class="rain" id="rain" aria-hidden="true"></div>
+      <div class="sheet remind">
+        <p class="remind-emoji" aria-hidden="true">😂</p>
+        <p class="remind-text">since nabusy mn ka atong time nga mag pahelp unta ko nmo, you try to label it them oh</p>
+        <button class="pill" id="remind-btn" type="button">Haha okay 😂</button>
+      </div>
+    </div>
+
+    <!-- JAN 29: GREEN LIGHT, RED LIGHT -->
+    <div class="modal" id="game-modal" hidden>
+      <div class="sheet full">
+        <p class="g-reminder">greenflag ka diba, traffic lights ka sakin</p>
+        <h3>Green Light, Red Light</h3>
+        <p id="g-msg"></p>
+        <div class="light-row">
+          <div class="light green" id="light" aria-label="Traffic light"></div>
+          <div class="g-timer" id="g-timer" aria-live="off"></div>
+        </div>
+        <div class="road"><div class="finish"></div><div class="car" id="car">🚗</div></div>
+        <div class="go-row">
+          <button class="pedal" id="pedal" type="button" aria-label="Gas pedal. Hold to go."><span>GO</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAN 29: VIDEO (template) -->
+    <div class="modal" id="video-modal" hidden>
+      <div class="sheet">
+        <h3>A little video for you</h3>
+        <div class="video" id="video-box"></div>
+        <button class="pill" id="v-btn" type="button">Continue</button>
+      </div>
+    </div>
+
+    <!-- load order matters: script.js, then horror.js -->
+  <!-- load order matters: script.js, then horror.js, then couriers.js, then question.js -->
+  <script src="script.js?v=61"></script>
+  <script src="horror.js?v=20"></script>
+  <script src="couriers.js?v=5"></script>
+  <script src="question.js?v=8"></script>
+  </body>
+  </html>
